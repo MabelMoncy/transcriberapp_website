@@ -66,9 +66,9 @@ export const Screenshots: React.FC = () => {
           </p>
         </div>
 
-        {/* Step Flow Progress Bar (1 to 8) */}
+        {/* Step Flow Navigation (1 to 8) - All 8 items visible without cut-off */}
         <div className="max-w-5xl mx-auto mb-8">
-          <div className="flex items-center justify-between gap-1 sm:gap-2 overflow-x-auto pb-2 scrollbar-none">
+          <div className="grid grid-cols-4 sm:grid-cols-4 lg:grid-cols-8 gap-1.5 sm:gap-2">
             {SCREENSHOTS.map((item: ScreenshotItem, idx: number) => {
               const isActive = selectedIndex === idx;
               const isPast = selectedIndex > idx;
@@ -80,35 +80,38 @@ export const Screenshots: React.FC = () => {
                     setSelectedIndex(idx);
                     setIsPlaying(false);
                   }}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 border ${
+                  className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1.5 sm:px-2 rounded-xl text-center text-xs font-semibold transition-all duration-200 border ${
                     isActive
-                      ? 'bg-primary text-white border-primary shadow-soft-sm scale-105'
+                      ? 'bg-primary text-white border-primary shadow-soft-sm ring-2 ring-primary/20 scale-[1.02]'
                       : isPast
-                      ? 'bg-primary-soft/60 text-primary-800 border-primary-light hover:bg-primary-soft'
-                      : 'bg-white text-content-secondary border-surface-border hover:border-slate-300'
+                      ? 'bg-primary-soft/80 text-primary-800 border-primary-light hover:bg-primary-soft'
+                      : 'bg-white text-content-secondary border-surface-border hover:border-slate-300 hover:text-content-primary'
                   }`}
                   aria-selected={isActive}
                   role="tab"
+                  title={item.title}
                 >
                   <span
-                    className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                    className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${
                       isActive
                         ? 'bg-white text-primary'
                         : isPast
                         ? 'bg-primary text-white'
-                        : 'bg-slate-100 text-slate-500'
+                        : 'bg-slate-100 text-slate-600'
                     }`}
                   >
                     {item.stepNumber}
                   </span>
-                  <span className="hidden md:inline">{item.title}</span>
+                  <span className="truncate text-[11px] sm:text-xs">
+                    {item.shortTitle}
+                  </span>
                 </button>
               );
             })}
           </div>
 
           {/* Visual Step Progress Line */}
-          <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mt-2">
+          <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mt-3">
             <div
               className="bg-primary h-full transition-all duration-300 ease-out"
               style={{ width: `${((selectedIndex + 1) / SCREENSHOTS.length) * 100}%` }}

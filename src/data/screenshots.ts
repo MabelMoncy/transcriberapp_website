@@ -2,6 +2,7 @@ export interface ScreenshotItem {
   id: string;
   stepNumber: number;
   title: string;
+  shortTitle: string;
   subtitle: string;
   imageSrc: string;
   placeholderLabel: string;
@@ -16,6 +17,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     id: 'splash-screen',
     stepNumber: 1,
     title: 'Splash Screen',
+    shortTitle: 'Splash',
     subtitle: 'Fast App Initialization',
     imageSrc: '/images/splash_screen.jpeg',
     placeholderLabel: '1. Splash Screen',
@@ -28,6 +30,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     id: 'home-screen',
     stepNumber: 2,
     title: 'Home Screen',
+    shortTitle: 'Home',
     subtitle: 'Central Action Hub',
     imageSrc: '/images/home_screen.jpeg',
     placeholderLabel: '2. Home Screen',
@@ -40,6 +43,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     id: 'processing',
     stepNumber: 3,
     title: 'Processing Screen',
+    shortTitle: 'Processing',
     subtitle: 'Google Gemini AI Analysis',
     imageSrc: '/images/processing.jpeg',
     placeholderLabel: '3. Processing Screen',
@@ -52,6 +56,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     id: 'successful-transcription',
     stepNumber: 4,
     title: 'Successful Transcription',
+    shortTitle: 'Success',
     subtitle: 'Clear, Punctuation-Aware Text',
     imageSrc: '/images/successful_transcription.jpeg',
     placeholderLabel: '4. Successful Transcription',
@@ -64,6 +69,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     id: 'history',
     stepNumber: 5,
     title: 'History Screen',
+    shortTitle: 'History',
     subtitle: 'Offline Local SQLite Archive',
     imageSrc: '/images/history.jpeg',
     placeholderLabel: '5. History Screen',
@@ -76,6 +82,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     id: 'transcription-share-and-review',
     stepNumber: 6,
     title: 'Share & Review Screen',
+    shortTitle: 'Share',
     subtitle: 'One-Tap Copy & Instant Sharing',
     imageSrc: '/images/transcription_share_and_review_screen.jpeg',
     placeholderLabel: '6. Share & Review',
@@ -88,6 +95,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     id: 'live-recording',
     stepNumber: 7,
     title: 'Live Recording',
+    shortTitle: 'Record',
     subtitle: 'Direct In-App Microphone Capture',
     imageSrc: '/images/live_recording.jpeg',
     placeholderLabel: '7. Live Recording',
@@ -100,6 +108,7 @@ export const SCREENSHOTS: ScreenshotItem[] = [
     id: 'deletion-screen',
     stepNumber: 8,
     title: 'Deletion & Privacy Screen',
+    shortTitle: 'Delete',
     subtitle: 'Complete Local Data Control',
     imageSrc: '/images/deletion_screen.jpeg',
     placeholderLabel: '8. Deletion Screen',
