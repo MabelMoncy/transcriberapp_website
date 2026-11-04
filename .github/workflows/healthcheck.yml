@@ -1,0 +1,43 @@
+name: Release & APK Download Healthcheck
+
+on:
+  schedule:
+    # Run daily at 08:00 UTC
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+jobs:
+  verify-release:
+    name: Verify Releases API & APK Link
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check GitHub Releases API
+        id: check_api
+        run: |
+          echo "Querying GitHub Releases API for MabelMoncy/TranscriberAppServerless..."
+          STATUS=$(curl -s -o release.json -w "%{http_code}" "https://api.github.com/repos/MabelMoncy/TranscriberAppServerless/releases")
+          echo "Releases API HTTP response: $STATUS"
+          if [ "$STATUS" -ne 200 ]; then
+            echo "::warning::GitHub Releases API returned HTTP status $STATUS"
+            exit 0
+          fi
+
+          # Verify that release contains app-release.apk
+          if grep -q "app-release.apk" release.json; then
+            echo "Found app-release.apk in published releases payload."
+          else
+            echo "::error::Asset 'app-release.apk' not found in public releases!"
+            exit 1
+          fi
+
+      - name: Check Direct APK URL Reachability
+        run: |
+          APK_URL="https://github.com/MabelMoncy/TranscriberAppServerless/releases/download/v3.0.0/app-release.apk"
+          echo "Checking direct APK URL headers: $APK_URL"
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -I -L "$APK_URL")
+          echo "Resolved final HTTP status: $HTTP_CODE"
+          if [ "$HTTP_CODE" -eq 200 ]; then
+            echo "Direct APK download is healthy and resolving to object storage!"
+          else
+            echo "::warning::Direct APK URL returned unexpected status: $HTTP_CODE"
+          fi

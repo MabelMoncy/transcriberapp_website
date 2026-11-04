@@ -32,15 +32,14 @@ export function useGitHubRelease() {
   const [downloadMessage, setDownloadMessage] = useState<string>('');
   const [showPostDownloadGuide, setShowPostDownloadGuide] = useState<boolean>(false);
 
-  const loadRelease = useCallback(async (force = false) => {
+  const refreshRelease = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await fetchLatestRelease({ allowPrerelease: true, forceRefresh: force });
+      const data = await fetchLatestRelease({ allowPrerelease: true, forceRefresh: true });
       setReleaseInfo(data);
     } catch (err) {
       console.warn('GitHub API fetch failed, using verified fallback data:', err);
-      // Use verified data if network or rate limit fails, but notify UI gracefully
       setReleaseInfo(VERIFIED_FALLBACK_RELEASE);
       setError(err instanceof Error ? err.message : 'Could not refresh latest release metadata.');
     } finally {
@@ -49,8 +48,26 @@ export function useGitHubRelease() {
   }, []);
 
   useEffect(() => {
-    loadRelease();
-  }, [loadRelease]);
+    let ignore = false;
+    fetchLatestRelease({ allowPrerelease: true })
+      .then((data) => {
+        if (!ignore) {
+          setReleaseInfo(data);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (!ignore) {
+          console.warn('GitHub API fetch failed, using verified fallback data:', err);
+          setReleaseInfo(VERIFIED_FALLBACK_RELEASE);
+          setError(err instanceof Error ? err.message : 'Could not refresh latest release metadata.');
+          setLoading(false);
+        }
+      });
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   /**
    * Triggers direct APK download without navigating away from the website.
@@ -117,7 +134,7 @@ export function useGitHubRelease() {
     showPostDownloadGuide,
     setShowPostDownloadGuide,
     downloadApk,
-    refreshRelease: () => loadRelease(true),
+    refreshRelease,
     fallbackUrl: releaseInfo?.releasePageUrl || FALLBACK_RELEASES_PAGE,
   };
 }

@@ -41,11 +41,17 @@ npm run dev
 ```
 The site will run at `http://localhost:5173`.
 
-### 4. Run Automated Tests
+### 4. Code Quality & Automated Tests
 ```bash
+# Run ESLint check
+npm run lint
+
+# Run TypeScript type check
+npm run typecheck
+
+# Run automated tests
 npm test
 ```
-Runs unit tests for GitHub release parsing, byte formatting, ISO date formatting, asset existence, and live API resolution.
 
 ### 5. Production Build & Preview
 ```bash
@@ -53,6 +59,31 @@ npm run build
 npm run preview
 ```
 Output files are generated in `dist/`.
+
+---
+
+## 🛡️ CI/CD Pipelines & Security Workflows
+
+The repository includes a comprehensive GitHub Actions and security suite in `.github/`:
+
+1. **Continuous Integration (`.github/workflows/ci.yml`)**:
+   - Triggers on every `push` and `pull_request` to `main`.
+   - Node matrix validation (`20.x` and `22.x`).
+   - Runs `npm run lint`, `npm run typecheck`, and `npm test`.
+   - Verifies production bundle creation and validates output artifacts (`dist/index.html`).
+2. **Security & Vulnerability Scans (`.github/workflows/security.yml`)**:
+   - Dependency vulnerability checks (`npm audit --audit-level=high`).
+   - GitHub **CodeQL** static code analysis scanning for injection or malicious code patterns.
+   - Secret scanning to prevent accidental credential or API key leaks.
+3. **Continuous Deployment (`.github/workflows/deploy.yml`)**:
+   - Automated deployment to **Vercel** production on merge to `main` (using `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID`).
+   - Built-in GitHub Pages fallback deployment.
+4. **Dependabot Automated Updates (`.github/dependabot.yml`)**:
+   - Weekly automated security and version dependency updates for npm packages.
+   - Monthly version updates for GitHub Actions.
+   - Grouped dependencies to minimize notification noise.
+5. **Release & Download Healthcheck (`.github/workflows/healthcheck.yml`)**:
+   - Daily scheduled healthcheck verifying that the GitHub Releases API and direct `app-release.apk` link are reachable and responding.
 
 ---
 

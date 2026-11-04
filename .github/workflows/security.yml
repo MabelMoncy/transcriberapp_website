@@ -1,0 +1,73 @@
+name: Security & Vulnerability Scans
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Run every Monday at 04:00 UTC
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  dependency-audit:
+    name: NPM Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: 'npm'
+
+      - name: Audit dependencies for high/critical vulnerabilities
+        run: npm audit --audit-level=high
+
+  codeql-analysis:
+    name: CodeQL Code Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:javascript-typescript"
+
+  secret-detection:
+    name: Secret & Credential Detection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check for committed sensitive patterns
+        run: |
+          echo "Scanning for accidental hardcoded secrets or API tokens..."
+          # Scan for private keys, google API key patterns (AIzaSy...), github PATs
+          if grep -rnEI --exclude-dir={node_modules,.git,dist} "AIzaSy[A-Za-z0-9_-]{33}" .; then
+            echo "::error::Found potential hardcoded Google API Key in repository!"
+            exit 1
+          fi
+          if grep -rnEI --exclude-dir={node_modules,.git,dist} "ghp_[A-Za-z0-9]{36}" .; then
+            echo "::error::Found potential GitHub Personal Access Token in repository!"
+            exit 1
+          fi
+          echo "No exposed secrets or credentials found."
