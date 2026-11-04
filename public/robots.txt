@@ -1,0 +1,12 @@
+# Audio Transcriber - https://audiotranscriberapp.vercel.app
+# Robots.txt - Search Engine & AI Crawler Configuration
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://audiotranscriberapp.vercel.app/sitemap.xml
+
+# LLMs.txt for AI discoverability
+# https://audiotranscriberapp.vercel.app/llms.txt
+

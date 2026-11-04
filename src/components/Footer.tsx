@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
 import { Github, Heart, ExternalLink, ArrowUp } from 'lucide-react';
 import { GITHUB_REPO_URL, FALLBACK_RELEASES_PAGE } from '../services/github';
@@ -64,29 +65,39 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="space-y-2 text-sm text-content-secondary">
               <li>
-                <a href="#features" className="hover:text-primary transition-colors">
+                <a href="/#features" className="hover:text-primary transition-colors">
                   Features
                 </a>
               </li>
               <li>
-                <a href="#screenshots" className="hover:text-primary transition-colors">
+                <a href="/#screenshots" className="hover:text-primary transition-colors">
                   App Screenshots
                 </a>
               </li>
               <li>
-                <a href="#how-it-works" className="hover:text-primary transition-colors">
+                <a href="/#how-it-works" className="hover:text-primary transition-colors">
                   How It Works
                 </a>
               </li>
               <li>
-                <a href="#transparency" className="hover:text-primary transition-colors">
-                  Transparency & Privacy
+                <a href="/#transparency" className="hover:text-primary transition-colors">
+                  Transparency
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-primary transition-colors">
+                <a href="/#faq" className="hover:text-primary transition-colors">
                   FAQ
                 </a>
+              </li>
+              <li>
+                <Link to="/changelog" className="hover:text-primary transition-colors">
+                  Changelog & Updates
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy" className="hover:text-primary transition-colors">
+                  Privacy Policy
+                </Link>
               </li>
             </ul>
           </div>
@@ -119,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   <a
-                    href="https://api.whatsapp.com/send?text=Understand%20WhatsApp%20voice%20messages%20in%20your%20language!%20Check%20out%20Audio%20Transcriber:%20https://transcriberapp.vercel.app/"
+                    href="https://api.whatsapp.com/send?text=Understand%20WhatsApp%20voice%20messages%20in%20your%20language!%20Check%20out%20Audio%20Transcriber:%20https://audiotranscriberapp.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold transition-colors"
@@ -127,7 +138,7 @@ export const Footer: React.FC<FooterProps> = ({
                     WhatsApp
                   </a>
                   <a
-                    href="https://t.me/share/url?url=https://transcriberapp.vercel.app/&text=Understand%20WhatsApp%20voice%20messages%20in%20your%20language!%20Check%20out%20Audio%20Transcriber"
+                    href="https://t.me/share/url?url=https://audiotranscriberapp.vercel.app/&text=Understand%20WhatsApp%20voice%20messages%20in%20your%20language!%20Check%20out%20Audio%20Transcriber"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 text-xs font-semibold transition-colors"
@@ -135,7 +146,7 @@ export const Footer: React.FC<FooterProps> = ({
                     Telegram
                   </a>
                   <a
-                    href="https://twitter.com/intent/tweet?text=Understand%20WhatsApp%20voice%20messages%20in%20your%20language!%20Check%20out%20Audio%20Transcriber:%20https://transcriberapp.vercel.app/&hashtags=Accessibility,WhatsApp,Android"
+                    href="https://twitter.com/intent/tweet?text=Understand%20WhatsApp%20voice%20messages%20in%20your%20language!%20Check%20out%20Audio%20Transcriber:%20https://audiotranscriberapp.vercel.app/&hashtags=Accessibility,WhatsApp,Android"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 text-xs font-semibold transition-colors"
@@ -158,12 +169,19 @@ export const Footer: React.FC<FooterProps> = ({
           </p>
 
           <div className="flex items-center gap-4">
-            <button
-              onClick={onOpenPrivacyModal}
+            <Link
+              to="/privacy"
               className="hover:text-primary underline-offset-4 hover:underline transition-colors"
             >
               Privacy Policy
-            </button>
+            </Link>
+            <span className="text-slate-300">•</span>
+            <Link
+              to="/changelog"
+              className="hover:text-primary underline-offset-4 hover:underline transition-colors"
+            >
+              Changelog
+            </Link>
             <span className="text-slate-300">•</span>
             <a
               href={`${GITHUB_REPO_URL}/issues`}

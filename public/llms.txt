@@ -1,0 +1,43 @@
+# Audio Transcriber
+
+> Audio Transcriber is a free, open-source Android application that converts WhatsApp voice messages and supported audio files into readable text. Built with Google Gemini AI for accurate multilingual transcription, including regional languages like Malayalam and Hindi.
+
+## About
+
+Audio Transcriber helps hearing-impaired individuals and anyone who prefers reading over listening to voice messages. It uses a Bring Your Own Key (BYOK) approach where users provide their own Google Gemini API key. All transcription history is stored locally on-device using SQLite.
+
+## Key Features
+
+- WhatsApp voice message transcription via Android share sheet
+- OPUS and standard audio file import
+- AI-powered transcription using Google Gemini models
+- Regional language support (Malayalam, Hindi, and more)
+- Live audio recording with real-time transcription
+- Local SQLite transcription history with offline access
+- Copy and share transcription results
+- Complete privacy control with local data deletion
+- Dark and light application themes
+- 100% free and open source
+
+## Technical Details
+
+- Platform: Android (8.0+)
+- AI Engine: Google Gemini API
+- Architecture: Bring Your Own Key (BYOK) — no centralized server
+- Storage: Local SQLite database
+- Audio Format: Native OPUS support (WhatsApp voice notes)
+- Source Code: https://github.com/MabelMoncy/TranscriberAppServerless
+- Download: https://audiotranscriberapp.vercel.app/
+
+## Privacy
+
+Audio Transcriber does not run tracking cookies, ad SDKs, or intermediary proxy servers. Audio is sent directly to Google Gemini API endpoints via HTTPS using the user's personal API key. Transcription history is stored locally and never uploaded to external servers.
+
+## Links
+
+- Website: https://audiotranscriberapp.vercel.app/
+- GitHub Repository: https://github.com/MabelMoncy/TranscriberAppServerless
+- Releases: https://github.com/MabelMoncy/TranscriberAppServerless/releases
+- Privacy Policy: https://audiotranscriberapp.vercel.app/privacy
+- Changelog: https://audiotranscriberapp.vercel.app/changelog
+

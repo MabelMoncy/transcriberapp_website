@@ -19,7 +19,7 @@ export const SocialShare: React.FC<SocialShareProps> = ({
 }) => {
   const [copied, setCopied] = useState(false);
 
-  const websiteUrl = 'https://transcriberapp.vercel.app/';
+  const websiteUrl = 'https://audiotranscriberapp.vercel.app/';
   const shareTitle = 'Audio Transcriber — Every voice deserves to be understood';
   const shareText = 'Understand WhatsApp voice messages in your language! Free & open-source accessibility Android app converting voice notes to readable text:';
 
@@ -192,7 +192,7 @@ export const SocialShare: React.FC<SocialShareProps> = ({
               Turn WhatsApp voice messages and audio files into readable text in your language. Free, open-source Android app.
             </p>
             <p className="text-[10px] text-primary font-mono font-medium">
-              transcriberapp.vercel.app
+              audiotranscriberapp.vercel.app
             </p>
           </div>
         </div>
