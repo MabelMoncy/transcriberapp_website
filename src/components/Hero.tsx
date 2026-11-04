@@ -128,9 +128,9 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
 
               <PhoneMockup
-                imageSrc="/images/app-home.png"
+                imageSrc="/images/home_screen.jpeg"
                 altText="Audio Transcriber App Home Screen"
-                label="App Home Screen"
+                label="Home Screen"
                 badge="Main Interface"
                 priority={true}
               />

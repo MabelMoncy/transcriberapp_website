@@ -88,16 +88,19 @@ test('parseRelease handles missing APK gracefully without crashing', () => {
   assert.strictEqual(parsed.downloadUrl, null);
 });
 
-test('All required placeholder image assets exist on disk', () => {
+test('All required image assets exist on disk', () => {
   const requiredFiles = [
     'public/favicon.svg',
-    'public/images/logo.png',
-    'public/images/app-home.png',
-    'public/images/audio-upload.png',
-    'public/images/malayalam-transcription.png',
-    'public/images/hindi-transcription.png',
-    'public/images/history.png',
-    'public/images/og-image.png',
+    'public/images/logo.jpeg',
+    'public/images/og-image.jpeg',
+    'public/images/splash_screen.jpeg',
+    'public/images/home_screen.jpeg',
+    'public/images/processing.jpeg',
+    'public/images/successful_transcription.jpeg',
+    'public/images/history.jpeg',
+    'public/images/transcription_share_and_review_screen.jpeg',
+    'public/images/live_recording.jpeg',
+    'public/images/deletion_screen.jpeg',
   ];
 
   for (const relPath of requiredFiles) {

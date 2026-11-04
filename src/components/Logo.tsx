@@ -18,30 +18,23 @@ export const Logo: React.FC<LogoProps> = ({
 
   // Size configurations
   const dimensions = {
-    sm: { height: 'h-8', iconSize: 'w-8 h-8', text: 'text-base', badge: 'text-[10px]' },
-    md: { height: 'h-10', iconSize: 'w-10 h-10', text: 'text-lg', badge: 'text-xs' },
-    lg: { height: 'h-12', iconSize: 'w-12 h-12', text: 'text-xl', badge: 'text-xs' },
+    sm: { height: 'h-8', iconSize: 'w-8 h-8', imgSize: 'w-8 h-8', text: 'text-base', badge: 'text-[10px]' },
+    md: { height: 'h-10', iconSize: 'w-10 h-10', imgSize: 'w-10 h-10', text: 'text-lg', badge: 'text-xs' },
+    lg: { height: 'h-12', iconSize: 'w-12 h-12', imgSize: 'w-12 h-12', text: 'text-xl', badge: 'text-xs' },
   }[size];
 
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      {/* 
-        Official Logo Image Placeholder.
-        Target asset: public/images/logo.png
-        When the user provides their official logo image, dropping it into public/images/logo.png
-        will automatically update everywhere. If missing or fails to load, the elegant fallback renders.
-      */}
       {!imageError ? (
-        <div className={`relative flex items-center justify-center shrink-0 ${dimensions.height} overflow-hidden rounded-xl`}>
+        <div className={`relative flex items-center justify-center shrink-0 ${dimensions.imgSize} overflow-hidden rounded-xl shadow-soft-sm border border-slate-100 bg-white`}>
           <img
-            src="/images/logo.png"
-            alt="Audio Transcriber"
-            className={`${dimensions.height} w-auto object-contain transition-transform duration-200`}
+            src="/images/logo.jpeg"
+            alt="Audio Transcriber Logo"
+            className="w-full h-full object-cover transition-transform duration-200"
             onError={() => setImageError(true)}
           />
         </div>
       ) : (
-        /* Fallback icon if logo.png is missing or unreadable */
         <div
           className={`${dimensions.iconSize} rounded-xl bg-gradient-to-br from-primary to-primary-hover flex items-center justify-center text-white shadow-soft-sm shrink-0`}
           aria-hidden="true"
@@ -68,4 +61,3 @@ export const Logo: React.FC<LogoProps> = ({
     </div>
   );
 };
-

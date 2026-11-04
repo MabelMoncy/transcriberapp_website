@@ -117,6 +117,38 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 <span>View Privacy Architecture</span>
               </button>
+
+              <div className="pt-2">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                  Share on Social Media:
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href="https://api.whatsapp.com/send?text=Understand%20WhatsApp%20voice%20messages%20in%20your%20language!%20Check%20out%20Audio%20Transcriber:%20https://transcriberapp.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold transition-colors"
+                  >
+                    WhatsApp
+                  </a>
+                  <a
+                    href="https://t.me/share/url?url=https://transcriberapp.vercel.app/&text=Understand%20WhatsApp%20voice%20messages%20in%20your%20language!%20Check%20out%20Audio%20Transcriber"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 text-xs font-semibold transition-colors"
+                  >
+                    Telegram
+                  </a>
+                  <a
+                    href="https://twitter.com/intent/tweet?text=Understand%20WhatsApp%20voice%20messages%20in%20your%20language!%20Check%20out%20Audio%20Transcriber:%20https://transcriberapp.vercel.app/&hashtags=Accessibility,WhatsApp,Android"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 text-xs font-semibold transition-colors"
+                  >
+                    X
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 

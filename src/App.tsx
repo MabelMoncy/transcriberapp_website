@@ -8,6 +8,7 @@ import { HowItWorks } from './components/HowItWorks';
 import { Privacy } from './components/Privacy';
 import { DownloadSection } from './components/DownloadSection';
 import { InstallationGuide } from './components/InstallationGuide';
+import { SocialShare } from './components/SocialShare';
 import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
 import { PrivacyModal } from './components/PrivacyModal';
@@ -93,6 +94,13 @@ export function App() {
 
         {/* APK Installation Guide */}
         <InstallationGuide />
+
+        {/* Social Media Sharing Section */}
+        <section className="py-16 bg-white border-t border-surface-border">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <SocialShare />
+          </div>
+        </section>
 
         {/* FAQ Section */}
         <FAQ />
