@@ -70,10 +70,21 @@ jobs:
           name: web-dist
           path: dist
 
-      - name: Deploy to Vercel
-        if: ${{ env.VERCEL_ORG_ID != '' && secrets.VERCEL_TOKEN != '' }}
+      - name: Check Vercel Secrets Configuration
+        id: check_secrets
         run: |
-          npx vercel --prod --token=${{ secrets.VERCEL_TOKEN }}
+          if [ -n "${{ secrets.VERCEL_TOKEN }}" ] && [ -n "${{ secrets.VERCEL_ORG_ID }}" ] && [ -n "${{ secrets.VERCEL_PROJECT_ID }}" ]; then
+            echo "configured=true" >> $GITHUB_OUTPUT
+            echo "Vercel credentials detected."
+          else
+            echo "configured=false" >> $GITHUB_OUTPUT
+            echo "::notice::Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) are not configured. To enable automatic Vercel production deployment, add them to Repository Settings -> Secrets and variables -> Actions."
+          fi
+
+      - name: Deploy to Vercel
+        if: steps.check_secrets.outputs.configured == 'true'
+        run: |
+          npx vercel deploy dist --prod --token=${{ secrets.VERCEL_TOKEN }} --yes
         continue-on-error: true
 
   deploy-github-pages:
@@ -102,3 +113,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
         continue-on-error: true
+
