@@ -27,7 +27,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { name: 'Features', href: '#features' },
     { name: 'Screenshots', href: '#screenshots' },
     { name: 'How It Works', href: '#how-it-works' },
-    { name: 'Our Story', href: '#mission' },
     { name: 'Transparency', href: '#transparency' },
     { name: 'FAQ', href: '#faq' },
   ];

@@ -79,11 +79,6 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               <li>
-                <a href="#mission" className="hover:text-primary transition-colors">
-                  Our Mission
-                </a>
-              </li>
-              <li>
                 <a href="#transparency" className="hover:text-primary transition-colors">
                   Transparency & Privacy
                 </a>

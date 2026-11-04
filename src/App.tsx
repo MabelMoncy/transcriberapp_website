@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { Mission } from './components/Mission';
 import { Features } from './components/Features';
 import { Screenshots } from './components/Screenshots';
 import { HowItWorks } from './components/HowItWorks';
@@ -65,9 +64,6 @@ export function App() {
           releaseInfo={releaseInfo}
           isDownloading={downloadState === 'downloading'}
         />
-
-        {/* Accessibility Mission Section */}
-        <Mission />
 
         {/* Core Features */}
         <Features />
