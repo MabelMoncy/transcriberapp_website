@@ -10,7 +10,7 @@ import { InstallationGuide } from '../components/InstallationGuide';
 import { SocialShare } from '../components/SocialShare';
 import { FAQ } from '../components/FAQ';
 import { Footer } from '../components/Footer';
-import { ReleaseInfo, DownloadState } from '../types/release';
+import { GitHubAsset, ReleaseInfo, DownloadState } from '../types/release';
 
 interface HomePageProps {
   releaseInfo: ReleaseInfo | null;
@@ -18,7 +18,8 @@ interface HomePageProps {
   error: string | null;
   downloadState: DownloadState;
   downloadMessage: string | null;
-  onDownloadClick: () => Promise<void>;
+  onDownloadClick: () => void;
+  onDownloadAsset: (asset?: GitHubAsset) => void;
   onExploreFeatures: () => void;
   onRefreshRelease: () => Promise<void>;
   onOpenPrivacyModal: () => void;
@@ -31,6 +32,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   downloadState,
   downloadMessage,
   onDownloadClick,
+  onDownloadAsset,
   onExploreFeatures,
   onRefreshRelease,
   onOpenPrivacyModal,
@@ -81,7 +83,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           error={error}
           downloadState={downloadState}
           downloadMessage={downloadMessage || ''}
-          onDownload={onDownloadClick}
+          onDownload={onDownloadAsset}
           onRefresh={onRefreshRelease}
         />
 

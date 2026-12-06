@@ -1,27 +1,53 @@
 import { useState, useEffect, useCallback } from 'react';
-import { ReleaseInfo, DownloadState } from '../types/release';
-import { fetchLatestRelease, triggerDirectDownload, FALLBACK_RELEASES_PAGE } from '../services/github';
+import { GitHubAsset, ReleaseInfo, DownloadState } from '../types/release';
+import { buildApkVariants, fetchLatestRelease, formatFileSize, triggerDirectDownload, FALLBACK_RELEASES_PAGE } from '../services/github';
+
+const FALLBACK_ASSETS: GitHubAsset[] = [
+  {
+    id: 1,
+    name: 'app-arm64-v8a-release.apk',
+    size: 19601852,
+    content_type: 'application/vnd.android.package-archive',
+    state: 'uploaded',
+    browser_download_url: 'https://github.com/MabelMoncy/TranscriberAppServerless/releases/download/v3.0.2/app-arm64-v8a-release.apk',
+    created_at: '2026-12-06T07:24:48Z',
+    updated_at: '2026-12-06T07:24:48Z',
+  },
+  {
+    id: 2,
+    name: 'app-armeabi-v7a-release.apk',
+    size: 17352888,
+    content_type: 'application/vnd.android.package-archive',
+    state: 'uploaded',
+    browser_download_url: 'https://github.com/MabelMoncy/TranscriberAppServerless/releases/download/v3.0.2/app-armeabi-v7a-release.apk',
+    created_at: '2026-12-06T07:24:48Z',
+    updated_at: '2026-12-06T07:24:48Z',
+  },
+  {
+    id: 3,
+    name: 'app-release.apk',
+    size: 53786102,
+    content_type: 'application/vnd.android.package-archive',
+    state: 'uploaded',
+    browser_download_url: 'https://github.com/MabelMoncy/TranscriberAppServerless/releases/download/v3.0.2/app-release.apk',
+    created_at: '2026-12-06T07:24:48Z',
+    updated_at: '2026-12-06T07:24:48Z',
+  },
+];
 
 // Known verified fallback details in case GitHub API is unreachable (e.g. offline, rate-limit)
 const VERIFIED_FALLBACK_RELEASE: ReleaseInfo = {
-  version: 'v3.0.0',
-  releaseName: 'Whatsapp Voice message Transcriber App - Latest Version Version 3',
+  version: 'v3.0.2',
+  releaseName: 'Audio Transcriber v3.0.2',
   isPrerelease: true,
-  publishedAt: '2026-10-16T13:31:17Z',
-  formattedDate: 'Oct 16, 2026',
-  apkAsset: {
-    id: 647427541,
-    name: 'app-release.apk',
-    size: 53834584,
-    content_type: 'application/vnd.android.package-archive',
-    state: 'uploaded',
-    browser_download_url: 'https://github.com/MabelMoncy/TranscriberAppServerless/releases/download/v3.0.0/app-release.apk',
-    created_at: '2026-10-16T13:29:35Z',
-    updated_at: '2026-10-16T13:30:10Z',
-  },
-  apkSizeFormatted: '51.3 MB',
-  downloadUrl: 'https://github.com/MabelMoncy/TranscriberAppServerless/releases/download/v3.0.0/app-release.apk',
-  releasePageUrl: 'https://github.com/MabelMoncy/TranscriberAppServerless/releases/tag/v3.0.0',
+  publishedAt: '2026-12-06T07:24:48Z',
+  formattedDate: 'Dec 6, 2026',
+  apkAsset: FALLBACK_ASSETS[0],
+  apkAssets: FALLBACK_ASSETS,
+  apkVariants: buildApkVariants(FALLBACK_ASSETS),
+  apkSizeFormatted: formatFileSize(FALLBACK_ASSETS[0].size),
+  downloadUrl: FALLBACK_ASSETS[0].browser_download_url,
+  releasePageUrl: 'https://github.com/MabelMoncy/TranscriberAppServerless/releases/tag/v3.0.2',
 };
 
 export function useGitHubRelease() {
@@ -31,6 +57,7 @@ export function useGitHubRelease() {
   const [downloadState, setDownloadState] = useState<DownloadState>('idle');
   const [downloadMessage, setDownloadMessage] = useState<string>('');
   const [showPostDownloadGuide, setShowPostDownloadGuide] = useState<boolean>(false);
+  const [downloadedAsset, setDownloadedAsset] = useState<GitHubAsset | null>(null);
 
   const refreshRelease = useCallback(async () => {
     setLoading(true);
@@ -72,7 +99,7 @@ export function useGitHubRelease() {
   /**
    * Triggers direct APK download without navigating away from the website.
    */
-  const downloadApk = useCallback(async (): Promise<boolean> => {
+  const downloadApk = useCallback(async (selectedAsset?: GitHubAsset | null): Promise<boolean> => {
     setDownloadState('downloading');
     setDownloadMessage('Preparing direct APK download...');
 
@@ -89,8 +116,9 @@ export function useGitHubRelease() {
       }
     }
 
-    const downloadUrl = currentRelease?.downloadUrl;
-    const filename = currentRelease?.apkAsset?.name || 'app-release.apk';
+    const targetAsset = selectedAsset || currentRelease?.apkAsset || null;
+    const downloadUrl = targetAsset?.browser_download_url || currentRelease?.downloadUrl;
+    const filename = targetAsset?.name || 'app-release.apk';
 
     if (!downloadUrl) {
       setDownloadState('unavailable');
@@ -100,11 +128,12 @@ export function useGitHubRelease() {
 
     try {
       setDownloadState('downloading');
-      setDownloadMessage(`Starting download of ${filename} (${currentRelease?.apkSizeFormatted})...`);
+      setDownloadMessage(`Starting download of ${filename}...`);
 
       const success = triggerDirectDownload(downloadUrl, filename);
 
       if (success) {
+        setDownloadedAsset(targetAsset);
         setDownloadState('started');
         setDownloadMessage('Your APK download has started. Check your browser downloads.');
         setShowPostDownloadGuide(true);
@@ -133,6 +162,7 @@ export function useGitHubRelease() {
     downloadMessage,
     showPostDownloadGuide,
     setShowPostDownloadGuide,
+    downloadedAsset,
     downloadApk,
     refreshRelease,
     fallbackUrl: releaseInfo?.releasePageUrl || FALLBACK_RELEASES_PAGE,

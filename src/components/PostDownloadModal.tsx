@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
 import { X, CheckCircle2, Download, AlertTriangle, Smartphone } from 'lucide-react';
-import { ReleaseInfo } from '../types/release';
+import { GitHubAsset, ReleaseInfo } from '../types/release';
 
 interface PostDownloadModalProps {
   isOpen: boolean;
   onClose: () => void;
   releaseInfo: ReleaseInfo | null;
+  downloadedAsset?: GitHubAsset | null;
   onRetryDownload: () => void;
 }
 
@@ -13,6 +14,7 @@ export const PostDownloadModal: React.FC<PostDownloadModalProps> = ({
   isOpen,
   onClose,
   releaseInfo,
+  downloadedAsset,
   onRetryDownload,
 }) => {
   useEffect(() => {
@@ -63,9 +65,9 @@ export const PostDownloadModal: React.FC<PostDownloadModalProps> = ({
 
         <p className="mt-2 text-sm text-content-secondary leading-relaxed">
           <span className="font-semibold text-content-primary">
-            {releaseInfo?.apkAsset?.name || 'app-release.apk'}
+            {downloadedAsset?.name || releaseInfo?.apkAsset?.name || 'app-release.apk'}
           </span>{' '}
-          ({releaseInfo?.apkSizeFormatted || '51.3 MB'}) is downloading directly in your browser.
+          is downloading directly in your browser.
         </p>
 
         {/* Quick Next Steps */}
