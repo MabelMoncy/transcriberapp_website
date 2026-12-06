@@ -39,11 +39,11 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
   const isUnavailable = downloadState === 'unavailable';
 
   return (
-    <section id="download" className="py-20 bg-white relative scroll-mt-10">
+    <section id="download" className="py-12 sm:py-16 lg:py-20 bg-white relative scroll-mt-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Download Card */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-primary-50/70 to-white border-2 border-primary-200/80 p-8 sm:p-12 lg:p-16 shadow-soft-lg max-w-5xl mx-auto">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-primary-50/70 to-white border-2 border-primary-200/80 p-5 sm:p-10 lg:p-14 shadow-soft-lg max-w-5xl mx-auto">
           
           {/* Subtle Top-Right Accent */}
           <div
@@ -68,11 +68,11 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
             </div>
 
             {/* Section Heading */}
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-content-primary">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-content-primary">
               Download Audio Transcriber
             </h2>
 
-            <p className="mt-4 text-base sm:text-lg text-content-secondary max-w-2xl leading-relaxed">
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-content-secondary max-w-2xl leading-relaxed">
               Get the official APK directly onto your Android device. No account registration or third-party store required.
             </p>
 

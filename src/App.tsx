@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { HomePage } from './pages/HomePage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { ChangelogPage } from './pages/ChangelogPage';
@@ -48,6 +49,7 @@ export function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <BrowserRouter>
       <Routes>
         <Route
@@ -112,6 +114,7 @@ export function App() {
         onRetryDownload={() => downloadApk(downloadedAsset)}
       />
     </BrowserRouter>
+    </MotionConfig>
   );
 }
 

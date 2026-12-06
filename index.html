@@ -66,8 +66,8 @@
       "url": "https://audiotranscriberapp.vercel.app/",
       "downloadUrl": "https://audiotranscriberapp.vercel.app/",
       "installUrl": "https://github.com/MabelMoncy/TranscriberAppServerless/releases",
-      "softwareVersion": "3.0.0",
-      "datePublished": "2026-10-16",
+      "softwareVersion": "3.0.2",
+      "datePublished": "2026-12-06",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -158,7 +158,7 @@
           "name": "How do I install the APK?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Click Download for Android on this website to directly download app-release.apk. Once downloaded, open the file from your notification bar or Downloads folder. If prompted by Android, grant permission to Install unknown apps for your browser, then tap Install and follow the on-screen setup."
+            "text": "Click Download for Android on this website and choose the APK for your device (app-arm64-v8a-release.apk for modern Android phones, app-armeabi-v7a-release.apk for older 32-bit devices, or app-release.apk for universal compatibility). Once downloaded, open the file from your notification bar or Downloads folder. If prompted by Android, grant permission to Install unknown apps for your browser, then tap Install and follow the on-screen setup."
           }
         },
         {
@@ -173,6 +173,36 @@
     }
     </script>
 
+    <!-- Structured Data: HowTo (AEO / Answer Engine Optimization) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "How to transcribe WhatsApp voice messages with Audio Transcriber",
+      "description": "Convert WhatsApp voice notes and OPUS audio files into readable text on Android using Audio Transcriber and Google Gemini AI.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Share from WhatsApp",
+          "text": "In your WhatsApp chat, select any voice note, tap Share, and choose Audio Transcriber from Android's share sheet, or import an audio file inside the app."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Gemini AI Processes Audio",
+          "text": "Audio Transcriber sends the audio stream directly to Google Gemini models using your configured API key and transcribes speech in your regional language."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Read, Copy, or Share",
+          "text": "Read the clear text output immediately, copy it to your clipboard, share it back to WhatsApp, or access it offline from local SQLite history."
+        }
+      ]
+    }
+    </script>
+
     <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -180,6 +210,13 @@
   </head>
   <body class="bg-white text-content-primary font-sans antialiased selection:bg-primary-100 selection:text-primary-700">
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Audio Transcriber — Every Voice Deserves to Be Understood</h1>
+        <p>Free, open-source Android app that converts WhatsApp voice messages and OPUS audio files into readable text using Google Gemini AI. Supports regional languages like Malayalam and Hindi, live audio recording, and local SQLite history.</p>
+        <p><a href="/privacy">Privacy Policy</a> | <a href="/changelog">Changelog &amp; Releases</a></p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

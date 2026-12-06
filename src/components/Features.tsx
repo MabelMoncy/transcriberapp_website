@@ -6,25 +6,25 @@ export const Features: React.FC = () => {
   const [activeFeature, setActiveFeature] = useState<string>(FEATURES[0].id);
 
   return (
-    <section id="features" className="py-20 bg-white relative">
+    <section id="features" className="py-12 sm:py-16 lg:py-20 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft border border-primary-light text-primary-700 text-xs font-semibold mb-4 shadow-soft-sm">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft border border-primary-light text-primary-700 text-xs font-semibold mb-3 sm:mb-4 shadow-soft-sm">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Verified Core Capabilities</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-content-primary">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-content-primary">
             Built for everyday clarity and effortless communication.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-content-secondary leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-content-secondary leading-relaxed">
             Every feature in Audio Transcriber has been purposefully engineered to solve real audio accessibility challenges without bloat.
           </p>
         </div>
 
         {/* Feature Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {FEATURES.map((feature: Feature) => {
             const IconComponent = feature.icon;
             const isSelected = activeFeature === feature.id;
@@ -33,7 +33,7 @@ export const Features: React.FC = () => {
               <div
                 key={feature.id}
                 onClick={() => setActiveFeature(feature.id)}
-                className={`group relative flex flex-col justify-between p-6 rounded-2xl border transition-all duration-200 cursor-pointer ${
+                className={`group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl border transition-all duration-200 cursor-pointer ${
                   isSelected
                     ? 'bg-primary-soft/40 border-primary shadow-soft-md ring-1 ring-primary/20'
                     : 'bg-white border-surface-border hover:border-primary-300 hover:shadow-soft-md'
