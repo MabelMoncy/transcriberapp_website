@@ -128,3 +128,4 @@ for (const item of routes) {
   fs.writeFileSync(path.join(routeDir, 'index.html'), html, 'utf8');
   console.log(`Generated static route: dist/${item.route}/index.html`);
 }
+
