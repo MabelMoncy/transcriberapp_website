@@ -332,3 +332,4 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
   );
 };
 export default PrivacyPage;
+

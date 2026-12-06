@@ -1,6 +1,5 @@
 import React from 'react';
 import { 
-  Download, 
   CheckCircle2, 
   AlertCircle, 
   RefreshCw, 
@@ -11,8 +10,9 @@ import {
   ShieldCheck, 
   ArrowDownCircle
 } from 'lucide-react';
-import { ReleaseInfo, DownloadState } from '../types/release';
+import { GitHubAsset, ReleaseInfo, DownloadState } from '../types/release';
 import { FALLBACK_RELEASES_PAGE } from '../services/github';
+import { ApkSelectorList } from './ApkSelectorList';
 
 interface DownloadSectionProps {
   releaseInfo: ReleaseInfo | null;
@@ -20,7 +20,7 @@ interface DownloadSectionProps {
   error: string | null;
   downloadState: DownloadState;
   downloadMessage: string;
-  onDownload: () => void;
+  onDownload: (asset?: GitHubAsset) => void;
   onRefresh: () => void;
 }
 
@@ -84,7 +84,7 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
                   <FileCode2 className="w-3.5 h-3.5 text-primary" /> Version
                 </span>
                 <span className="font-bold text-content-primary text-sm sm:text-base">
-                  {releaseInfo?.version || (loading ? 'Loading...' : 'v3.0.0')}
+                  {releaseInfo?.version || (loading ? 'Loading...' : 'v3.0.2')}
                 </span>
                 <span className="text-[10px] text-primary-700 font-medium">
                   {releaseInfo?.isPrerelease ? 'Public Pre-release' : 'Stable Release'}
@@ -93,13 +93,13 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
 
               <div className="bg-white p-3.5 rounded-2xl border border-surface-border shadow-soft-sm flex flex-col items-center text-center">
                 <span className="text-slate-400 text-xs flex items-center gap-1 mb-1 font-medium">
-                  <HardDrive className="w-3.5 h-3.5 text-primary" /> APK Size
+                  <HardDrive className="w-3.5 h-3.5 text-primary" /> Package
                 </span>
                 <span className="font-bold text-content-primary text-sm sm:text-base">
-                  {releaseInfo?.apkSizeFormatted || '51.3 MB'}
+                  {releaseInfo?.apkAsset?.name || 'app-release.apk'}
                 </span>
                 <span className="text-[10px] text-content-secondary">
-                  app-release.apk
+                  Direct APK
                 </span>
               </div>
 
@@ -108,7 +108,7 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
                   <Calendar className="w-3.5 h-3.5 text-primary" /> Released
                 </span>
                 <span className="font-bold text-content-primary text-sm sm:text-base">
-                  {releaseInfo?.formattedDate || 'Oct 16, 2026'}
+                  {releaseInfo?.formattedDate || 'Dec 6, 2026'}
                 </span>
                 <span className="text-[10px] text-content-secondary">
                   GitHub Verified
@@ -120,35 +120,27 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
                   <ShieldCheck className="w-3.5 h-3.5 text-primary" /> Platform
                 </span>
                 <span className="font-bold text-content-primary text-sm sm:text-base">
-                  Android 8.0+
+                  Android
                 </span>
                 <span className="text-[10px] text-emerald-600 font-medium">
-                  ARM64 & x86_64
+                  Older & Modern Phones
                 </span>
               </div>
 
             </div>
 
-            {/* Direct Download Action Button */}
-            <div className="mt-8 flex flex-col items-center gap-3 w-full max-w-md">
-              <button
-                onClick={onDownload}
-                disabled={isDownloading || loading}
-                className="w-full flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-primary hover:bg-primary-hover active:bg-primary-700 rounded-2xl shadow-soft-lg hover:shadow-blue-glow transition-all duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 disabled:opacity-75 disabled:cursor-not-allowed cursor-pointer"
-                aria-label="Download Audio Transcriber APK for Android"
-              >
-                {isDownloading ? (
-                  <>
-                    <RefreshCw className="w-5 h-5 animate-spin" />
-                    <span>Initiating Download...</span>
-                  </>
-                ) : (
-                  <>
-                    <Download className="w-5 h-5 stroke-[2.4]" />
-                    <span>Download for Android</span>
-                  </>
-                )}
-              </button>
+            {/* Direct APK Variant Selector */}
+            <div className="mt-8 w-full max-w-3xl">
+              <ApkSelectorList
+                releaseInfo={releaseInfo}
+                loading={loading}
+                isDownloading={isDownloading}
+                onSelectAndDownload={(asset) => onDownload(asset)}
+              />
+            </div>
+
+            {/* Status & Fallback Notes */}
+            <div className="mt-6 flex flex-col items-center gap-3 w-full max-w-2xl">
 
               {/* Status & Messages */}
               {downloadMessage && (

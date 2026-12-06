@@ -1,4 +1,4 @@
-import { GitHubRelease, ReleaseInfo } from '../types/release';
+import { GitHubAsset, GitHubRelease, ReleaseInfo, ApkVariantOption } from '../types/release';
 
 export const REPO_OWNER = 'MabelMoncy';
 export const REPO_NAME = 'TranscriberAppServerless';
@@ -33,21 +33,95 @@ export function formatDate(isoString: string): string {
 }
 
 /**
+ * Builds structured APK variant options from a release's assets
+ */
+export function buildApkVariants(assets: GitHubAsset[] = []): ApkVariantOption[] {
+  const apkAssets = assets.filter((asset) => asset.name.toLowerCase().endsWith('.apk'));
+
+  const getVariantMeta = (asset: GitHubAsset): Omit<ApkVariantOption, 'asset' | 'sizeFormatted'> & { order: number } => {
+    const lower = asset.name.toLowerCase();
+    if (lower.includes('arm64-v8a')) {
+      return {
+        id: 'arm64-v8a',
+        title: 'Modern Android (64-bit)',
+        badge: 'Recommended',
+        description: 'Recommended for almost all modern Android phones.',
+        isRecommended: true,
+        order: 1,
+      };
+    }
+    if (lower.includes('armeabi-v7a')) {
+      return {
+        id: 'armeabi-v7a',
+        title: 'Older Android (32-bit)',
+        badge: 'Older Devices',
+        description: 'For older 32-bit Android devices.',
+        isRecommended: false,
+        order: 2,
+      };
+    }
+    if (lower === TARGET_APK_FILENAME.toLowerCase() || lower.includes('universal')) {
+      return {
+        id: 'universal',
+        title: 'Universal APK',
+        badge: 'All Architectures',
+        description: 'Universal APK (works on all Android architectures).',
+        isRecommended: false,
+        order: 3,
+      };
+    }
+    return {
+      id: 'other',
+      title: asset.name,
+      description: 'Android installation package.',
+      isRecommended: false,
+      order: 4,
+    };
+  };
+
+  return apkAssets
+    .map((asset) => {
+      const meta = getVariantMeta(asset);
+      return {
+        id: meta.id,
+        asset,
+        title: meta.title,
+        badge: meta.badge,
+        description: meta.description,
+        sizeFormatted: formatFileSize(asset.size),
+        isRecommended: meta.isRecommended,
+        _order: meta.order,
+      };
+    })
+    .sort((a, b) => a._order - b._order)
+    .map(({ _order: _, ...variant }) => variant);
+}
+
+/**
  * Parses a GitHubRelease into a structured ReleaseInfo
  */
 export function parseRelease(release: GitHubRelease): ReleaseInfo {
-  const apkAsset = release.assets?.find(
-    (asset) => asset.name.toLowerCase() === TARGET_APK_FILENAME.toLowerCase()
-  ) || release.assets?.find((asset) => asset.name.toLowerCase().endsWith('.apk')) || null;
+  const apkAssets = (release.assets || []).filter((asset) =>
+    asset.name.toLowerCase().endsWith('.apk')
+  );
+  const apkVariants = buildApkVariants(release.assets || []);
+
+  const apkAsset =
+    apkVariants.find((v) => v.id === 'arm64-v8a')?.asset ||
+    apkAssets.find((asset) => asset.name.toLowerCase() === TARGET_APK_FILENAME.toLowerCase()) ||
+    apkAssets[0] ||
+    null;
 
   return {
-    version: release.tag_name || 'v3.0.0',
+    version: release.tag_name || 'v3.0.2',
     releaseName: release.name || 'Audio Transcriber Release',
     isPrerelease: !!release.prerelease,
     publishedAt: release.published_at || release.created_at || '',
     formattedDate: formatDate(release.published_at || release.created_at || ''),
     apkAsset,
-    apkSizeFormatted: apkAsset ? formatFileSize(apkAsset.size) : '51.3 MB',
+    apkAssets,
+    apkVariants,
+    apkSizeFormatted: apkAsset ? formatFileSize(apkAsset.size) : 'Unknown size',
     downloadUrl: apkAsset ? apkAsset.browser_download_url : null,
     releasePageUrl: release.html_url || FALLBACK_RELEASES_PAGE,
     rawRelease: release,
@@ -77,6 +151,7 @@ export async function fetchLatestRelease(options?: {
 
   try {
     const response = await fetch(GITHUB_RELEASES_API, {
+      cache: 'no-store',
       headers: {
         Accept: 'application/vnd.github.v3+json',
       },
@@ -95,8 +170,14 @@ export async function fetchLatestRelease(options?: {
       throw new Error('No public releases found in the repository.');
     }
 
-    // Filter out drafts
-    const validReleases = releases.filter((r) => !r.draft);
+    // Filter out drafts and sort newest first by published_at / created_at
+    const validReleases = releases
+      .filter((r) => !r.draft)
+      .sort((a, b) => {
+        const timeA = new Date(a.published_at || a.created_at || 0).getTime();
+        const timeB = new Date(b.published_at || b.created_at || 0).getTime();
+        return timeB - timeA;
+      });
 
     if (validReleases.length === 0) {
       throw new Error('No published releases available.');

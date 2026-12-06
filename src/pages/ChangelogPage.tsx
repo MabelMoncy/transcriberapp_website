@@ -94,55 +94,8 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({
           desc: 'Refined user interface with high accessibility contrast and customizable color modes.'
         }
       ],
-      apkName: 'app-release.apk',
-      apkSize: releaseInfo?.apkSizeFormatted || '51.3 MB',
-      minAndroid: 'Android 8.0 (Oreo) or higher'
-    },
-    {
-      version: 'v2.1.0',
-      badge: 'Previous Milestone',
-      isLatest: false,
-      date: 'September 2026',
-      headline: 'BYOK Architecture & Local SQLite Schema Migration',
-      summary: 'Transitioned to a serverless Bring Your Own Key architecture and implemented persistent local SQLite database tables.',
-      highlights: [
-        {
-          category: 'Architecture',
-          title: 'Bring Your Own Key (BYOK) Security',
-          desc: 'Eliminated central server dependencies, allowing users to connect their own Google AI Studio API key.'
-        },
-        {
-          category: 'Storage',
-          title: 'SQLite Database Migration',
-          desc: 'Migrated temporary file cache to robust SQLite tables for improved history indexing.'
-        }
-      ],
-      apkName: 'app-release-v2.1.0.apk',
-      apkSize: '48.6 MB',
-      minAndroid: 'Android 8.0+'
-    },
-    {
-      version: 'v1.0.0',
-      badge: 'Initial Release',
-      isLatest: false,
-      date: 'August 2026',
-      headline: 'Initial Accessibility Prototype for Hearing-Impaired Users',
-      summary: 'The inaugural version of Audio Transcriber, created to help hearing-impaired users read WhatsApp voice messages in regional languages.',
-      highlights: [
-        {
-          category: 'Accessibility',
-          title: 'Initial Speech-to-Text Pipeline',
-          desc: 'Core transcription prototype converting voice notes into readable native script text.'
-        },
-        {
-          category: 'Export',
-          title: 'Clipboard Copy & Share',
-          desc: 'Basic export utilities to copy transcripts and share back to WhatsApp.'
-        }
-      ],
-      apkName: 'app-release-v1.0.0.apk',
-      apkSize: '44.2 MB',
-      minAndroid: 'Android 8.0+'
+      apkName: releaseInfo?.apkAsset?.name || 'app-release.apk',
+      platform: 'Older & Modern Android Smartphones'
     }
   ];
 
@@ -256,12 +209,12 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({
                   <div className="flex flex-wrap items-center gap-4 text-xs text-content-secondary">
                     <div className="flex items-center gap-1">
                       <Smartphone className="w-3.5 h-3.5 text-primary" />
-                      <span>{rel.minAndroid}</span>
+                      <span>{rel.platform}</span>
                     </div>
                     <span className="text-slate-300">•</span>
                     <div className="flex items-center gap-1">
                       <Cpu className="w-3.5 h-3.5 text-primary" />
-                      <span>APK: {rel.apkName} ({rel.apkSize})</span>
+                      <span>APK: {rel.apkName}</span>
                     </div>
                   </div>
 
@@ -333,3 +286,4 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({
   );
 };
 export default ChangelogPage;
+

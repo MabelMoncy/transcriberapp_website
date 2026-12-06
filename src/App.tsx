@@ -5,10 +5,13 @@ import { PrivacyPage } from './pages/PrivacyPage';
 import { ChangelogPage } from './pages/ChangelogPage';
 import { PrivacyModal } from './components/PrivacyModal';
 import { PostDownloadModal } from './components/PostDownloadModal';
+import { ApkPickerModal } from './components/ApkPickerModal';
 import { useGitHubRelease } from './hooks/useGitHubRelease';
+import { GitHubAsset } from './types/release';
 
 export function App() {
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
+  const [isApkPickerOpen, setIsApkPickerOpen] = useState(false);
 
   const {
     releaseInfo,
@@ -18,12 +21,17 @@ export function App() {
     downloadMessage,
     showPostDownloadGuide,
     setShowPostDownloadGuide,
+    downloadedAsset,
     downloadApk,
     refreshRelease,
   } = useGitHubRelease();
 
-  const handleDownloadClick = async () => {
-    const success = await downloadApk();
+  const handleDownloadClick = () => {
+    setIsApkPickerOpen(true);
+  };
+
+  const handleDownloadAsset = async (asset?: GitHubAsset) => {
+    const success = await downloadApk(asset);
     if (!success) {
       const el = document.getElementById('download');
       if (el) {
@@ -52,6 +60,7 @@ export function App() {
               downloadState={downloadState}
               downloadMessage={downloadMessage}
               onDownloadClick={handleDownloadClick}
+              onDownloadAsset={handleDownloadAsset}
               onExploreFeatures={handleExploreFeatures}
               onRefreshRelease={refreshRelease}
               onOpenPrivacyModal={() => setIsPrivacyModalOpen(true)}
@@ -81,6 +90,15 @@ export function App() {
       </Routes>
 
       {/* Global Modals */}
+      <ApkPickerModal
+        isOpen={isApkPickerOpen}
+        onClose={() => setIsApkPickerOpen(false)}
+        releaseInfo={releaseInfo}
+        loading={loading}
+        isDownloading={downloadState === 'downloading'}
+        onSelectAndDownload={(asset) => handleDownloadAsset(asset)}
+      />
+
       <PrivacyModal
         isOpen={isPrivacyModalOpen}
         onClose={() => setIsPrivacyModalOpen(false)}
@@ -90,7 +108,8 @@ export function App() {
         isOpen={showPostDownloadGuide}
         onClose={() => setShowPostDownloadGuide(false)}
         releaseInfo={releaseInfo}
-        onRetryDownload={downloadApk}
+        downloadedAsset={downloadedAsset}
+        onRetryDownload={() => downloadApk(downloadedAsset)}
       />
     </BrowserRouter>
   );

@@ -23,6 +23,18 @@ export interface GitHubRelease {
   assets: GitHubAsset[];
 }
 
+export type ApkVariantId = 'arm64-v8a' | 'armeabi-v7a' | 'universal' | 'other';
+
+export interface ApkVariantOption {
+  id: ApkVariantId;
+  asset: GitHubAsset;
+  title: string;
+  badge?: string;
+  description: string;
+  sizeFormatted: string;
+  isRecommended?: boolean;
+}
+
 export interface ReleaseInfo {
   version: string;
   releaseName: string;
@@ -30,6 +42,8 @@ export interface ReleaseInfo {
   publishedAt: string;
   formattedDate: string;
   apkAsset: GitHubAsset | null;
+  apkAssets: GitHubAsset[];
+  apkVariants: ApkVariantOption[];
   apkSizeFormatted: string;
   downloadUrl: string | null;
   releasePageUrl: string;

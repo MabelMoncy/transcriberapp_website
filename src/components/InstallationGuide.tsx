@@ -17,7 +17,7 @@ export const InstallationGuide: React.FC = () => {
             How to install the APK on Android.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-content-secondary leading-relaxed">
-            Follow these five simple steps to install Audio Transcriber on any compatible Android smartphone or tablet.
+            Follow these five simple steps to install Audio Transcriber on older or modern Android smartphones.
           </p>
         </div>
 

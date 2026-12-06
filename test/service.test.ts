@@ -85,7 +85,62 @@ test('parseRelease handles missing APK gracefully without crashing', () => {
   assert.strictEqual(parsed.version, 'v2.0.0');
   assert.strictEqual(parsed.isPrerelease, false);
   assert.strictEqual(parsed.apkAsset, null);
+  assert.strictEqual(parsed.apkVariants.length, 0);
   assert.strictEqual(parsed.downloadUrl, null);
+});
+
+test('parseRelease orders multi-APK variants (arm64-v8a, armeabi-v7a, universal)', () => {
+  const multiApkRelease: GitHubRelease = {
+    id: 999,
+    tag_name: 'v3.0.2',
+    name: 'v3.0.2',
+    draft: false,
+    prerelease: true,
+    created_at: '2026-12-06T07:24:48Z',
+    published_at: '2026-12-06T07:24:48Z',
+    html_url: 'https://github.com/MabelMoncy/TranscriberAppServerless/releases/tag/v3.0.2',
+    body: '',
+    assets: [
+      {
+        id: 3,
+        name: 'app-release.apk',
+        size: 53786102,
+        content_type: 'application/vnd.android.package-archive',
+        state: 'uploaded',
+        browser_download_url: 'https://example.com/app-release.apk',
+        created_at: '2026-12-06T07:24:48Z',
+        updated_at: '2026-12-06T07:24:48Z',
+      },
+      {
+        id: 2,
+        name: 'app-armeabi-v7a-release.apk',
+        size: 17352888,
+        content_type: 'application/vnd.android.package-archive',
+        state: 'uploaded',
+        browser_download_url: 'https://example.com/app-armeabi-v7a-release.apk',
+        created_at: '2026-12-06T07:24:48Z',
+        updated_at: '2026-12-06T07:24:48Z',
+      },
+      {
+        id: 1,
+        name: 'app-arm64-v8a-release.apk',
+        size: 19601852,
+        content_type: 'application/vnd.android.package-archive',
+        state: 'uploaded',
+        browser_download_url: 'https://example.com/app-arm64-v8a-release.apk',
+        created_at: '2026-12-06T07:24:48Z',
+        updated_at: '2026-12-06T07:24:48Z',
+      },
+    ],
+  };
+
+  const parsed = parseRelease(multiApkRelease);
+  assert.strictEqual(parsed.apkVariants.length, 3);
+  assert.strictEqual(parsed.apkVariants[0].asset.name, 'app-arm64-v8a-release.apk');
+  assert.strictEqual(parsed.apkVariants[0].isRecommended, true);
+  assert.strictEqual(parsed.apkVariants[1].asset.name, 'app-armeabi-v7a-release.apk');
+  assert.strictEqual(parsed.apkVariants[2].asset.name, 'app-release.apk');
+  assert.strictEqual(parsed.apkAsset?.name, 'app-arm64-v8a-release.apk');
 });
 
 test('All required image assets exist on disk', () => {
