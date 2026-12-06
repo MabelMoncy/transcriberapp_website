@@ -20,36 +20,40 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
   className = '',
   priority = false,
 }) => {
-  const [hasError, setHasError] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [erroredSrc, setErroredSrc] = useState<string | null>(null);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+
+  const hasError = erroredSrc === imageSrc;
+  const isLoaded = loadedSrc === imageSrc;
 
   return (
-    <div className={`relative mx-auto max-w-[280px] sm:max-w-[310px] md:max-w-[330px] ${className}`}>
+    <div className={`relative mx-auto w-full max-w-[240px] sm:max-w-[290px] md:max-w-[320px] ${className}`}>
       {/* Outer Phone Shell */}
-      <div className="relative rounded-[46px] p-2.5 sm:p-3 bg-slate-900 shadow-2xl ring-1 ring-slate-800 shadow-slate-900/25">
+      <div className="relative rounded-[38px] sm:rounded-[46px] p-2 sm:p-3 bg-slate-900 shadow-2xl ring-1 ring-slate-800 shadow-slate-900/25">
         {/* Subtle hardware side buttons */}
-        <div className="absolute -left-1 top-24 w-1 h-9 bg-slate-700 rounded-l-sm" aria-hidden="true" />
-        <div className="absolute -left-1 top-36 w-1 h-9 bg-slate-700 rounded-l-sm" aria-hidden="true" />
-        <div className="absolute -right-1 top-28 w-1 h-14 bg-slate-700 rounded-r-sm" aria-hidden="true" />
+        <div className="absolute -left-1 top-20 sm:top-24 w-1 h-8 sm:h-9 bg-slate-700 rounded-l-sm" aria-hidden="true" />
+        <div className="absolute -left-1 top-32 sm:top-36 w-1 h-8 sm:h-9 bg-slate-700 rounded-l-sm" aria-hidden="true" />
+        <div className="absolute -right-1 top-24 sm:top-28 w-1 h-12 sm:h-14 bg-slate-700 rounded-r-sm" aria-hidden="true" />
 
         {/* Screen Bezel */}
-        <div className="relative aspect-[592/1282] w-full overflow-hidden rounded-[36px] bg-slate-950 flex flex-col">
+        <div className="relative aspect-[592/1282] w-full overflow-hidden rounded-[30px] sm:rounded-[36px] bg-slate-950 flex flex-col">
           
           {/* Subtle Front Camera Island Hole-punch */}
-          <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-900 ring-1 ring-slate-800 z-30 pointer-events-none" />
+          <div className="absolute top-2 sm:top-2.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-slate-900 ring-1 ring-slate-800 z-30 pointer-events-none" />
 
           {/* Screen Content Container */}
           <div className="relative w-full h-full overflow-hidden bg-slate-950">
             {!hasError ? (
               <>
                 <img
-                  key={imageSrc}
                   src={imageSrc}
                   alt={altText}
                   loading={priority ? 'eager' : 'lazy'}
-                  onLoad={() => setIsLoaded(true)}
-                  onError={() => setHasError(true)}
-                  className={`w-full h-full object-cover transition-opacity duration-300 ${
+                  decoding="async"
+                  draggable={false}
+                  onLoad={() => setLoadedSrc(imageSrc)}
+                  onError={() => setErroredSrc(imageSrc)}
+                  className={`w-full h-full object-cover select-none transition-opacity duration-200 ${
                     isLoaded ? 'opacity-100' : 'opacity-0'
                   }`}
                 />

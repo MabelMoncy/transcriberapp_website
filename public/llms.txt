@@ -22,6 +22,8 @@ Audio Transcriber helps hearing-impaired individuals and anyone who prefers read
 ## Technical Details
 
 - Platform: Android (compatible with older and modern smartphones)
+- Latest Version: v3.0.2
+- APK Options: app-arm64-v8a-release.apk (modern 64-bit phones), app-armeabi-v7a-release.apk (older 32-bit devices), app-release.apk (universal)
 - AI Engine: Google Gemini API
 - Architecture: Bring Your Own Key (BYOK) — no centralized server
 - Storage: Local SQLite database

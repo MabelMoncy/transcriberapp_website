@@ -108,14 +108,14 @@ export const SocialShare: React.FC<SocialShareProps> = ({
   }
 
   return (
-    <div className={`rounded-3xl bg-white border border-surface-border p-6 sm:p-8 shadow-soft-md ${className}`}>
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+    <div className={`rounded-3xl bg-white border border-surface-border p-5 sm:p-8 shadow-soft-md ${className}`}>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-5 sm:mb-6">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary mb-1">
             <Share2 className="w-3.5 h-3.5" />
             <span>Spread Accessibility</span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-extrabold text-content-primary">
+          <h3 className="text-lg sm:text-2xl font-extrabold text-content-primary">
             Share Audio Transcriber
           </h3>
           <p className="text-xs sm:text-sm text-content-secondary mt-1">

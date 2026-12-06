@@ -10,25 +10,25 @@ export const FAQ: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="py-20 bg-white border-t border-surface-border relative">
+    <section id="faq" className="py-12 sm:py-16 lg:py-20 bg-white border-t border-surface-border relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft border border-primary-light text-primary-700 text-xs font-semibold mb-4 shadow-soft-sm">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft border border-primary-light text-primary-700 text-xs font-semibold mb-3 sm:mb-4 shadow-soft-sm">
             <HelpCircle className="w-3.5 h-3.5" />
             <span>Frequently Asked Questions</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-content-primary">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-content-primary">
             Everything you need to know.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-content-secondary leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-content-secondary leading-relaxed">
             Find clear, accurate answers about Audio Transcriber, Google Gemini API keys, regional languages, and installation.
           </p>
         </div>
 
         {/* Accessible Accordion List */}
-        <div className="max-w-3xl mx-auto space-y-4">
+        <div className="max-w-3xl mx-auto space-y-3 sm:space-y-4">
           {FAQS.map((faq: FAQItem) => {
             const isOpen = openId === faq.id;
 
@@ -45,12 +45,12 @@ export const FAQ: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => toggleFAQ(faq.id)}
-                    className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
+                    className="w-full px-4 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
                     aria-expanded={isOpen}
                     aria-controls={`faq-answer-${faq.id}`}
                     id={`faq-question-${faq.id}`}
                   >
-                    <span className="text-base sm:text-lg font-bold text-content-primary pr-4">
+                    <span className="text-sm sm:text-base lg:text-lg font-bold text-content-primary pr-3 sm:pr-4">
                       {faq.question}
                     </span>
                     <span
@@ -68,7 +68,7 @@ export const FAQ: React.FC = () => {
                   id={`faq-answer-${faq.id}`}
                   role="region"
                   aria-labelledby={`faq-question-${faq.id}`}
-                  className={`px-6 pb-6 text-sm sm:text-base text-content-secondary leading-relaxed ${
+                  className={`px-4 pb-4 sm:px-6 sm:pb-6 text-xs sm:text-sm lg:text-base text-content-secondary leading-relaxed ${
                     isOpen ? 'block' : 'hidden'
                   }`}
                 >

@@ -50,11 +50,11 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
     <div className="min-h-screen bg-white text-content-primary flex flex-col selection:bg-primary-100 selection:text-primary-800">
       <Navbar onDownloadClick={onDownloadClick} isDownloading={isDownloading} />
 
-      <main className="flex-1 py-12 md:py-20 bg-gradient-to-b from-primary-50/20 via-white to-white">
+      <main className="flex-1 py-8 sm:py-14 lg:py-20 bg-gradient-to-b from-primary-50/20 via-white to-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="mb-8">
+          <nav aria-label="Breadcrumb" className="mb-6 sm:mb-8">
             <ol className="flex items-center gap-2 text-xs font-medium text-content-secondary">
               <li>
                 <Link to="/" className="hover:text-primary transition-colors flex items-center gap-1">
@@ -70,15 +70,15 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
           </nav>
 
           {/* Page Header */}
-          <header className="mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-soft border border-primary-light text-primary-700 text-xs font-bold mb-4 shadow-soft-sm">
+          <header className="mb-8 sm:mb-12">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-soft border border-primary-light text-primary-700 text-xs font-bold mb-3 sm:mb-4 shadow-soft-sm">
               <ShieldCheck className="w-4 h-4 text-primary" />
               <span>Transparency First</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-content-primary leading-tight">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-content-primary leading-tight">
               Privacy Policy & Security Architecture
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-content-secondary leading-relaxed">
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-content-secondary leading-relaxed">
               Audio Transcriber is built from the ground up on transparency, local autonomy, and zero intermediate servers.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-content-secondary pt-3 border-t border-slate-100">

@@ -30,25 +30,25 @@ export const HowItWorks: React.FC = () => {
   ];
 
   return (
-    <section id="how-it-works" className="py-20 bg-white relative">
+    <section id="how-it-works" className="py-12 sm:py-16 lg:py-20 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft border border-primary-light text-primary-700 text-xs font-semibold mb-4 shadow-soft-sm">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft border border-primary-light text-primary-700 text-xs font-semibold mb-3 sm:mb-4 shadow-soft-sm">
             <Cpu className="w-3.5 h-3.5" />
             <span>Simple 3-Step Workflow</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-content-primary">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-content-primary">
             How Audio Transcriber works.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-content-secondary leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-content-secondary leading-relaxed">
             From an incoming voice note to readable text in seconds. No complicated workflows or third-party web portals required.
           </p>
         </div>
 
         {/* Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8 relative">
           
           {/* Connecting line on desktop */}
           <div
@@ -61,7 +61,7 @@ export const HowItWorks: React.FC = () => {
             return (
               <div
                 key={step.number}
-                className="relative z-10 flex flex-col bg-surface-subtle hover:bg-white rounded-3xl p-8 border border-surface-border hover:border-primary-300 shadow-soft-sm hover:shadow-soft-lg transition-all duration-300"
+                className="relative z-10 flex flex-col bg-surface-subtle hover:bg-white rounded-3xl p-5 sm:p-7 lg:p-8 border border-surface-border hover:border-primary-300 shadow-soft-sm hover:shadow-soft-lg transition-all duration-300"
               >
                 {/* Step Number & Icon Header */}
                 <div className="flex items-center justify-between mb-6">

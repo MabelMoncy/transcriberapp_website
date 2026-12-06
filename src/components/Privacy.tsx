@@ -3,28 +3,28 @@ import { KeyRound, Database, CheckCircle, Info } from 'lucide-react';
 
 export const Privacy: React.FC = () => {
   return (
-    <section id="transparency" className="py-20 bg-surface-subtle border-t border-surface-border relative">
+    <section id="transparency" className="py-12 sm:py-16 lg:py-20 bg-surface-subtle border-t border-surface-border relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-primary-200 text-primary-700 text-xs font-semibold mb-4 shadow-soft-sm">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-primary-200 text-primary-700 text-xs font-semibold mb-3 sm:mb-4 shadow-soft-sm">
             <KeyRound className="w-3.5 h-3.5" />
             <span>Honest & Clear Architecture</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-content-primary">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-content-primary">
             Transparency matters.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-content-secondary leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-content-secondary leading-relaxed">
             We believe you deserve accurate, unembellished clarity about how your voice notes are processed, where data is stored, and what credentials are used.
           </p>
         </div>
 
         {/* 2-Column Clarity Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 max-w-5xl mx-auto">
           
           {/* Card 1: BYOK Architecture */}
-          <div className="bg-white rounded-3xl p-8 border border-surface-border shadow-soft-sm flex flex-col justify-between">
+          <div className="bg-white rounded-3xl p-5 sm:p-8 border border-surface-border shadow-soft-sm flex flex-col justify-between">
             <div>
               <div className="w-12 h-12 rounded-2xl bg-primary-soft text-primary flex items-center justify-center mb-6">
                 <KeyRound className="w-6 h-6" />
@@ -62,7 +62,7 @@ export const Privacy: React.FC = () => {
           </div>
 
           {/* Card 2: Local SQLite Storage */}
-          <div className="bg-white rounded-3xl p-8 border border-surface-border shadow-soft-sm flex flex-col justify-between">
+          <div className="bg-white rounded-3xl p-5 sm:p-8 border border-surface-border shadow-soft-sm flex flex-col justify-between">
             <div>
               <div className="w-12 h-12 rounded-2xl bg-primary-soft text-primary flex items-center justify-center mb-6">
                 <Database className="w-6 h-6" />

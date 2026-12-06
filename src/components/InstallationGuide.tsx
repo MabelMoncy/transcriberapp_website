@@ -4,19 +4,19 @@ import { ShieldCheck, AlertTriangle, CheckCircle, Smartphone } from 'lucide-reac
 
 export const InstallationGuide: React.FC = () => {
   return (
-    <section id="installation" className="py-20 bg-surface-subtle border-t border-surface-border relative">
+    <section id="installation" className="py-12 sm:py-16 lg:py-20 bg-surface-subtle border-t border-surface-border relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-primary-200 text-primary-700 text-xs font-semibold mb-4 shadow-soft-sm">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-primary-200 text-primary-700 text-xs font-semibold mb-3 sm:mb-4 shadow-soft-sm">
             <Smartphone className="w-3.5 h-3.5" />
             <span>Setup Instructions</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-content-primary">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-content-primary">
             How to install the APK on Android.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-content-secondary leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-content-secondary leading-relaxed">
             Follow these five simple steps to install Audio Transcriber on older or modern Android smartphones.
           </p>
         </div>
