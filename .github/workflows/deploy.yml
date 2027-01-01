@@ -65,7 +65,7 @@ jobs:
           node-version: 22.x
 
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: web-dist
           path: dist
@@ -94,7 +94,7 @@ jobs:
     # Can deploy to GitHub Pages if user enables Pages in repository settings
     steps:
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: web-dist
           path: dist
